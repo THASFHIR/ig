@@ -1,0 +1,16 @@
+{
+    "package-id" : "tw.gov.mohw.cdc.thas",
+    "version" : "0.1.0",
+    "path" : "https://cdc.gov.tw/thas/0.1.0",
+    "mode" : "milestone",
+    "status" : "ballot",
+    "sequence" : "Releases",
+    "descmd" : "第一個發布版本",
+    "first" : true,
+    "category" : "Public Health",
+    "title"  : "台灣醫院感染管制與抗藥性監測實作指引(THAS IG)",
+    "introduction"  : "台灣醫院感染管制與抗藥性監測實作指引(Taiwan Healthcare-associated infection and Antimicrobial resistance Surveillance Implementation Guide，THAS IG)",
+    "ci-build"  : "https://build.fhir.org/ig/twcdc/tb"
+  }
+
+

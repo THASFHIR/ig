@@ -1,0 +1,21 @@
+@startuml
+autonumber
+
+skinparam sequence {
+ArrowColor gray
+ActorBorderColor gray
+LifeLineBorderColor black
+}
+skinparam shadowing false
+hide footbox
+
+participant 醫療院所 #d1ebf1
+participant THAS  #cadaa9
+醫療院所 -> THAS: 上傳抗生素抗藥性資料
+alt 上傳成功
+    THAS -> 醫療院所: 回覆上傳成功訊息
+else 上傳失敗
+    THAS -> 醫療院所: 回覆上傳失敗訊息
+    醫療院所 -> 醫療院所: 資料修正
+end
+@enduml
