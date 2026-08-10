@@ -1,6 +1,3 @@
-
-
-
 ### 專案介紹
 <div  style="padding-left: 10px;"> 
 <p>台灣醫院感染管制與抗藥性監測實作指引(Taiwan Healthcare-associated infection and Antimicrobial resistance Surveillance Implementation Guide，THAS IG)採用HL7® FHIR® standard（Fast Healthcare Interoperability Resources）IG建置方法，在<a href="http://hl7.org/fhir/R4/">FHIR R4.0.1</a>之標準基礎上，繼承TW Core IG V0.3.2 (2024-12-12)，進一步定義適用於「抗生素抗藥性監測」資料需求的Resources（類似資料表）、其中的資料項目（意即欄位）、基數（意即0..1、0..*、1..1或1..*）及資料類型（文字、日期時間、代碼等）等。</p>

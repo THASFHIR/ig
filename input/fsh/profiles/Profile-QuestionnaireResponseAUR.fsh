@@ -17,8 +17,26 @@ Description:    "此抗生素抗藥性監測-QuestionnaireResponse AUR Profile�
 * item ^slicing.discriminator.path = "linkId"
 * item ^slicing.rules = #closed
 * item contains
+    UpLoad_Year_Mon 1..1 MS and
+    TOTALCOUNT 1..1 MS and
+    Batch_NO 1..1 MS and
     Numerator 1..* MS and
     Denominator 1..* MS
+
+* item[UpLoad_Year_Mon].linkId = "UpLoad_Year_Mon"
+* item[UpLoad_Year_Mon] ^short = "採檢年度月份。YYYY-MM"
+* item[UpLoad_Year_Mon].answer 1..1 MS
+* item[UpLoad_Year_Mon].answer.valueDate MS
+
+* item[TOTALCOUNT].linkId = "TOTALCOUNT"
+* item[TOTALCOUNT] ^short = "上傳總筆數。分子(Numerator)+分母(Denominator)"
+* item[TOTALCOUNT].answer 1..1 MS
+* item[TOTALCOUNT].answer.valueInteger MS
+
+* item[Batch_NO].linkId = "Batch_NO"
+* item[Batch_NO] ^short = "上傳批號。yyyyMMdd+3碼流水號"
+* item[Batch_NO].answer 1..1 MS
+* item[Batch_NO].answer.valueString 1..1 MS
 
 * item[Numerator].linkId = "Numerator"
 * item[Numerator] ^short = "分子"

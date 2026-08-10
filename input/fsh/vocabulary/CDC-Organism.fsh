@@ -1,7 +1,7 @@
 CodeSystem: Organism
 Id: 9130-organism
 Title: "CDC-菌種代碼"
-Description: "CDC-菌種代碼"
+Description: "臺灣衛生福利部疾病管制署「菌種代碼」代碼，代碼出版日期：2026-09-01；資料所屬單位：臺灣衛生福利部疾病管制署。"
 * ^version = "2026-06-18"
 * ^status = #active
 * ^experimental = false

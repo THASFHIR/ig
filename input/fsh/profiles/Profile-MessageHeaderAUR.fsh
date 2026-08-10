@@ -1,8 +1,8 @@
-Profile:        MessageHeaderTHAS
+Profile:        MessageHeaderAUR
 Parent:         TWCoreMessageHeader
-Id:             MessageHeader-THAS
-Title:          "通報單位-MessageHeader THAS"
-Description:    "此通報單位-MessageHeader THAS Profile說明本IG如何進一步定義臺灣核心-機構(TW Core MessageHeader) Profile以呈現通報單位"
+Id:             MessageHeader-AUR
+Title:          "通報訊息-MessageHeader AUR"
+Description:    "此通報訊息-MessageHeader AUR Profile說明本IG如何進一步定義臺灣核心-訊息表頭（TW Core MessageHeader） Profile以呈現通報訊息"
 * ^version = "0.1.0"
 * eventCoding 1..
 * eventCoding from CDCDataType

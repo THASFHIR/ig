@@ -1,4 +1,4 @@
-Instance: example
+Instance: queRes-aur
 InstanceOf: QuestionnaireResponseAUR
 Title: "抗生素抗藥性監測"
 Description: "依據抗生素抗藥性監測-QuestionnaireResponse AUR Profile呈現抗生素抗藥性監測之範例"
@@ -6,6 +6,15 @@ Usage: #example
 * identifier.value = "20260901001"
 * questionnaire = "https://cdc.gov.tw/thas/Questionnaire/AUR"
 * status = http://hl7.org/fhir/questionnaire-answers-status#completed
+
+* item[UpLoad_Year_Mon].linkId = "UpLoad_Year_Mon"
+* item[UpLoad_Year_Mon].answer.valueDate = "2017-03"
+
+* item[TOTALCOUNT].linkId = "TOTALCOUNT"
+* item[TOTALCOUNT].answer.valueInteger = 6
+
+* item[Batch_NO].linkId = "Batch_NO"
+* item[Batch_NO].answer.valueString = "20170420001"
 
 * item[Numerator][0].linkId = "Numerator"
 
