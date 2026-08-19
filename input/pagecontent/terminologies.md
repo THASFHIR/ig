@@ -5,6 +5,3 @@
 
 ### 代碼系統(Code Systems)
 {% include table-codesystems.xhtml %}
-
-### 概念對應(Concept Maps)
-{% include table-conceptmaps.xhtml %}

@@ -6,7 +6,9 @@ Description:    "此通報訊息-MessageHeader AUR Profile說明本IG如何進�
 * ^version = "0.1.0"
 * eventCoding 1..
 * eventCoding from CDCDataType
-* eventCoding = https://cdc.gov.tw/thas/CodeSystem/cdc-data-type#AR
+* eventCoding.code 1.. MS
+* eventCoding.code = #AR
+* eventCoding.system = "https://cdc.gov.tw/thas/CodeSystem/cdc-data-type"
 * sender 1..1
 * focus 1..
 * sender only Reference(OrganizationTHAS)

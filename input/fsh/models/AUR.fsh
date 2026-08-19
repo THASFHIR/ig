@@ -112,3 +112,60 @@ Description: "抗生素抗藥性監測(AUR)之資料模型"
 * cathUseCount 0..1 integer "導尿管使用人日數"
 * cathUseCount ^example.label = "導尿管使用人日數"
 * cathUseCount ^example.valueInteger = 0
+
+
+Mapping: AURMessageHeader
+Id: AURMessageHeader
+Title: "Mapping to MessageHeader AUR"
+Source: AURModel
+Target: "https://cdc.gov.tw/thas/StructureDefinition/MessageHeader-AUR"
+* hspId -> "MessageHeader.sender.reference"
+
+Mapping: AUROrganization
+Id: AUROrganization
+Title: "Mapping to Organization AUR"
+Source: AURModel
+Target: "https://cdc.gov.tw/thas/StructureDefinition/Organization-THAS"
+* hspId -> "Organization.identifier.value"
+
+Mapping: AURQuestionnaireResponse
+Id: AURQuestionnaireResponse
+Title: "Mapping to QuestionnaireResponse AUR"
+Source: AURModel
+Target: "https://cdc.gov.tw/thas/StructureDefinition/QuestionnaireResponse-AUR"
+* uploadYear -> "QuestionnaireResponse.item:UpLoad_Year_Mon.answer.valueDate"
+* uploadMonth -> "QuestionnaireResponse.item:UpLoad_Year_Mon.answer.valueDate"
+* pid -> "QuestionnaireResponse.item:Numerator.item:PID.answer.valueString"
+* chid -> "QuestionnaireResponse.item:Numerator.item:CHID.answer.valueString"
+* pGender -> "QuestionnaireResponse.item:Numerator.item:Pgender.answer.valueCoding"
+* pBirthday -> "QuestionnaireResponse.item:Numerator.item:PBirthday.answer.valueDate"
+* annLhDate -> "QuestionnaireResponse.item:Numerator.item:AnnLHDate.answer.valueDate"
+* tAnnIhDate -> "QuestionnaireResponse.item:Numerator.item:t_AnnIHDate.answer.valueDate"
+* hType -> "QuestionnaireResponse.item:Numerator.item:H_TYPE.answer.valueCoding"
+* wardCat -> "QuestionnaireResponse.item:Numerator.item:WARD_CAT.answer.valueString"
+* annDep -> "QuestionnaireResponse.item:Numerator.item:AnnDep.answer.valueCoding"
+* collectDate -> "QuestionnaireResponse.item:Numerator.item:Collect_Date.answer.valueDate"
+* tChkId -> "QuestionnaireResponse.item:Numerator.item:t_CHK_ID.answer.valueCoding"
+* tFuStId -> "QuestionnaireResponse.item:Numerator.item:t_FU_ST_ID.answer.valueCoding"
+* stAntiId -> "QuestionnaireResponse.item:Numerator.item:ST_ANTI_ID.answer.valueCoding"
+* stMode -> "QuestionnaireResponse.item:Numerator.item:ST_MODE.answer.valueString"
+* stResult -> "QuestionnaireResponse.item:Numerator.item:ST_RESULT.answer.valueString"
+* stData -> "QuestionnaireResponse.item:Numerator.item:ST_DATA.answer.valueString"
+* ccUseFlag -> "QuestionnaireResponse.item:Numerator.item:CC_USE_FLAG.answer.valueBoolean"
+* ccUseDate -> "QuestionnaireResponse.item:Numerator.item:CC_USE_DATE.answer.valueDate"
+* ccRemoveDate -> "QuestionnaireResponse.item:Numerator.item:CC_REMOVE_DATE.answer.valueDate"
+* resUseFlag -> "QuestionnaireResponse.item:Numerator.item:Res_USE_FLAG.answer.valueBoolean"
+* resUseDate -> "QuestionnaireResponse.item:Numerator.item:Res_USE_DATE.answer.valueDate"
+* resRemoveDate -> "QuestionnaireResponse.item:Numerator.item:Res_REMOVE_DATE.answer.valueDate"
+* cathUseFlag -> "QuestionnaireResponse.item:Numerator.item:CATH_USE_FLAG.answer.valueBoolean"
+* cathUseDate -> "QuestionnaireResponse.item:Numerator.item:CATH_USE_DATE.answer.valueDate"
+* cathRemoveDate -> "QuestionnaireResponse.item:Numerator.item:CATH_REMOVE_DATE.answer.valueDate"
+
+* dataType -> "QuestionnaireResponse.item:Denominator.item:DATA_TYPE.answer.valueString"
+* wardCatAr -> "QuestionnaireResponse.item:Denominator.item:WARD_CAT_AR.answer.valueString"
+* annDepAr -> "QuestionnaireResponse.item:Denominator.item:AnnDep_AR.answer.valueCoding"
+* annIh1CountAr -> "QuestionnaireResponse.item:Denominator.item:AnnIH1_Count_AR.answer.valueInteger"
+* annIh2CountAr -> "QuestionnaireResponse.item:Denominator.item:AnnIH2_Count_AR.answer.valueInteger"
+* ccUseCount -> "QuestionnaireResponse.item:Denominator.item:CC_USE_Count.answer.valueInteger"
+* resUseCount -> "QuestionnaireResponse.item:Denominator.item:Res_USE_Count.answer.valueInteger"
+* cathUseCount -> "QuestionnaireResponse.item:Denominator.item:CATH_USE_Count.answer.valueInteger"

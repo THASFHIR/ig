@@ -3,7 +3,7 @@ InstanceOf: QuestionnaireResponseAUR
 Title: "抗生素抗藥性監測"
 Description: "依據抗生素抗藥性監測-QuestionnaireResponse AUR Profile呈現抗生素抗藥性監測之範例"
 Usage: #example
-* identifier.value = "20260901001"
+
 * questionnaire = "https://cdc.gov.tw/thas/Questionnaire/AUR"
 * status = http://hl7.org/fhir/questionnaire-answers-status#completed
 
@@ -108,7 +108,7 @@ Usage: #example
 * item[Numerator][1].item[ST_RESULT].answer.valueString = "S"
 
 * item[Numerator][1].item[ST_DATA].linkId = "ST_DATA"
-* item[Numerator][1].item[ST_DATA].answer.valueString = "1"
+* item[Numerator][1].item[ST_DATA].answer.valueString = "<1"
 
 * item[Denominator][0].linkId = "Denominator"
 

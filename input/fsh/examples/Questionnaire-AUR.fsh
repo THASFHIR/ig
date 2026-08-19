@@ -89,7 +89,7 @@ Usage: #example
 * item[3].item[8].answerValueSet = "https://cdc.gov.tw/thas/ValueSet/9128-medical-treatment-department"
 
 * item[3].item[9].linkId = "Collect_Date"
-* item[3].item[9].text = "採檢日期。1. 當院或就診型態(H_TYPE)為 IMP 或 EMER，不可小於入院或就診日期(t_AnnIHDate)。  
+* item[3].item[9].text = "採檢日期。1. 當入院或就診型態(H_TYPE)為 IMP 或 EMER，不可小於入院或就診日期(t_AnnIHDate)。  
 3.「採檢日期」應以病人實際採檢日為主，例如:某醫院門診 1/1開採檢單（註明 1/2 抽血）給民眾，1/2 即為採檢日期。若無法得知實際採檢日，也可以「檢體簽收日」代之。"
 * item[3].item[9].type = #date
 * item[3].item[9].required = true

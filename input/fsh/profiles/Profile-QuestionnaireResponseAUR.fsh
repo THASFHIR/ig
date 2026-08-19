@@ -7,10 +7,6 @@ Description:    "此抗生素抗藥性監測-QuestionnaireResponse AUR Profile�
 * status = #completed
 * questionnaire 1..1 MS
 * questionnaire = "https://cdc.gov.tw/thas/Questionnaire/AUR"
-* identifier 1..
-* identifier.value 1..1
-* identifier.value ^short = "上傳批號，yyyyMMdd+3碼流水號"
-* identifier ^short = "上傳批號，yyyyMMdd+3碼流水號"
 * item MS
 
 * item ^slicing.discriminator.type = #value
@@ -130,7 +126,7 @@ Description:    "此抗生素抗藥性監測-QuestionnaireResponse AUR Profile�
 * item[Numerator].item[AnnDep].answer.valueCoding from https://cdc.gov.tw/thas/ValueSet/9128-medical-treatment-department
 
 * item[Numerator].item[Collect_Date].linkId = "Collect_Date"
-* item[Numerator].item[Collect_Date] ^short = "採檢日期。1. 當院或就診型態(H_TYPE)為 IMP 或 EMER，不可小於入院或就診日期(t_AnnIHDate)。  
+* item[Numerator].item[Collect_Date] ^short = "採檢日期。1. 當入院或就診型態(H_TYPE)為 IMP 或 EMER，不可小於入院或就診日期(t_AnnIHDate)。  
 3.「採檢日期」應以病人實際採檢日為主，例如:某醫院門診 1/1開採檢單（註明 1/2 抽血）給民眾，1/2 即為採檢日期。若無法得知實際採檢日，也可以「檢體簽收日」代之。"
 * item[Numerator].item[Collect_Date].answer 1..1 MS
 * item[Numerator].item[Collect_Date].answer.valueDate MS
@@ -288,3 +284,83 @@ Description:    "此抗生素抗藥性監測-QuestionnaireResponse AUR Profile�
 * item[Denominator].item[CATH_USE_Count] ^short = "導尿管使用人日數"
 * item[Denominator].item[CATH_USE_Count].answer 1..1 MS
 * item[Denominator].item[CATH_USE_Count].answer.valueInteger MS
+
+* item[Numerator] obeys aur-1 and aur-2 and aur-3 and aur-4 and aur-5 and aur-6 and aur-7 and aur-8 and aur-9
+* . obeys aur-10
+* item[Denominator] obeys aur-11 and aur-12 and aur-13 and aur-14 and aur-15
+
+
+Invariant:      aur-1
+Description:    "前次出院日期(AnnLHDate)不可大於入院或就診日期(t_AnnIHDate)"
+Severity:       #error
+Expression:     "item.where(linkId = 'AnnLHDate').answer.value.ofType(date) <= item.where(linkId = 't_AnnIHDate').answer.value.ofType(date)"
+
+Invariant:      aur-2
+Description:    "當入院或就診型態(H_TYPE)為 'IMP' 或 'EMER'，採檢日期(Collect_Date)不可小於入院或就診日期(t_AnnIHDate)"
+Severity:       #error
+Expression:     "(item.where(linkId = 'H_TYPE').answer.value.ofType(Coding).exists(code = 'IMP|EMER')) implies (item.where(linkId = 'Collect_Date').answer.value.ofType(date) >= item.where(linkId = 't_AnnIHDate').answer.value.ofType(date))"
+
+Invariant:      aur-3
+Description:    "當試驗方式(ST_MODE)為 'MIC' 或 'Etest' 或 'Disk' 時，試驗結果(ST_RESULT)僅可填 'R'、'I'、'S'、'SDD'、'NS'"
+Severity:       #error
+Expression:     "(item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'MIC' or item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'Etest' or item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'Disk') implies (item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'R' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'I' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'S' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'SDD' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'NS')"
+
+Invariant:      aur-4
+Description:    "當試驗方式(ST_MODE)為 'CCNA' 或 'EIA' 或 'NAAT' 時，試驗結果(ST_RESULT)僅可填 'non'、'toxinA'、'toxinB'、'toxinA+B'、'other'"
+Severity:       #error
+Expression:     "(item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'CCNA' or item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'EIA' or item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'NAAT') implies (item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'non' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'toxinA' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'toxinB' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'toxinA+B' or item.where(linkId = 'ST_RESULT').answer.value.ofType(string) = 'other')"
+
+Invariant:      aur-5
+Description:    "當試驗方式(ST_MODE)為 'MIC' 或 'Etest' 時，藥敏試驗數值(ST_DATA)必填，且數值不可為零"
+Severity:       #error
+Expression:     "(item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'MIC' or item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'Etest') implies (item.where(linkId = 'ST_DATA').answer.value.ofType(string) != '0')"
+
+Invariant:      aur-6
+Description:    "當試驗方式(ST_MODE)為 'Disk' 時，若藥敏試驗數值(ST_DATA)有值，則須為零或正整數，且不可包含大於、小於或等於符號。"
+Severity:       #error
+Expression:     "(item.where(linkId = 'ST_MODE').answer.value.ofType(string) = 'Disk' and item.where(linkId = 'ST_DATA').answer.value.ofType(string).exists()) implies item.where(linkId = 'ST_DATA').answer.value.ofType(string).matches('^(0|[1-9][0-9]*)$')"
+
+Invariant:      aur-7
+Description:    "中心導管使用日期(CC_USE_DATE)不可大於中心導管移除日期(CC_REMOVE_DATE)"
+Severity:       #error
+Expression:     "item.where(linkId = 'CC_USE_DATE').answer.value.ofType(date).exists() implies item.where(linkId = 'CC_USE_DATE').answer.value.ofType(date) <= item.where(linkId = 'CC_REMOVE_DATE').answer.value.ofType(date)"
+
+Invariant:      aur-8
+Description:    "呼吸器使用日期(Res_USE_DATE)不可大於呼吸器移除日期(Res_REMOVE_DATE)"
+Severity:       #error
+Expression:     "item.where(linkId = 'Res_USE_DATE').answer.value.ofType(date).exists() implies item.where(linkId = 'Res_USE_DATE').answer.value.ofType(date) <= item.where(linkId = 'Res_REMOVE_DATE').answer.value.ofType(date)"
+
+Invariant:      aur-9
+Description:    "導尿管使用日期(CATH_USE_DATE)不可大於導尿管移除日期(CATH_REMOVE_DATE)"
+Severity:       #error
+Expression:     "item.where(linkId = 'CATH_USE_DATE').answer.value.ofType(date).exists() implies item.where(linkId = 'CATH_USE_DATE').answer.value.ofType(date) <= item.where(linkId = 'CATH_REMOVE_DATE').answer.value.ofType(date)"
+
+Invariant:      aur-10
+Description:    "分母資料(Denominator)中，類型(DATA_TYPE)為全院(3)之資料僅能有一筆"
+Severity:       #error
+Expression:     "item.where(linkId = 'Denominator').where(item.where(linkId = 'DATA_TYPE').answer.value.ofType(string) = '3').count() = 1"
+
+Invariant:      aur-11
+Description:    "若類型(DATA_TYPE)為病房別(2)，病房別(WARD_CAT_AR)必填"
+Severity:       #error
+Expression:     "item.where(linkId = 'DATA_TYPE').answer.value.ofType(string) = '2' implies item.where(linkId = 'WARD_CAT_AR').answer.value.ofType(string).exists()"
+
+Invariant:      aur-12
+Description:    "若類型(DATA_TYPE)為科別(1)，科別(AnnDep_AR)必填"
+Severity:       #error
+Expression:     "item.where(linkId = 'DATA_TYPE').answer.value.ofType(string) = '1' implies item.where(linkId = 'AnnDep_AR').answer.value.ofType(Coding).exists()"
+
+Invariant:      aur-13
+Description:    "若類型(DATA_TYPE)為病房別(2)或全院(3)，住院人日數(AnnIH1_Count_AR)必填"
+Severity:       #error
+Expression:     "(item.where(linkId = 'DATA_TYPE').answer.value.ofType(string) = '2' or item.where(linkId = 'DATA_TYPE').answer.value.ofType(string) = '3') implies item.where(linkId = 'AnnIH1_Count_AR').answer.value.ofType(integer).exists()"
+
+Invariant:      aur-14
+Description:    "若類型(DATA_TYPE)為全院(3)，住院人次數(AnnIH2_Count_AR)必填"
+Severity:       #error
+Expression:     "item.where(linkId = 'DATA_TYPE').answer.value.ofType(string) = '3' implies item.where(linkId = 'AnnIH2_Count_AR').answer.value.ofType(integer).exists()"
+
+Invariant:      aur-15
+Description:    "住院人次數(AnnIH2_Count_AR)不可大於住院人日數(AnnIH1_Count_AR)"
+Severity:       #error
+Expression:     "item.where(linkId = 'AnnIH2_Count_AR').answer.value.ofType(integer).exists() implies item.where(linkId = 'AnnIH2_Count_AR').answer.value.ofType(integer) <= item.where(linkId = 'AnnIH1_Count_AR').answer.value.ofType(integer)"
