@@ -54,8 +54,8 @@ Usage: #example
 * item[OPER].item[AnnGenAna].linkId = "AnnGenAna"
 * item[OPER].item[AnnGenAna].answer.valueBoolean = true
 
-/* item[OPER].item[AUSACode].linkId = "AUSACode"
-* item[OPER].item[AUSACode].answer.valueString = "AN01"*/
+* item[OPER].item[AUSACode].linkId = "AUSACode"
+* item[OPER].item[AUSACode].answer.valueString = "AN01"
 
 * item[OPER].item[AnnUrgOpe].linkId = "AnnUrgOpe"
 * item[OPER].item[AnnUrgOpe].answer.valueBoolean = false

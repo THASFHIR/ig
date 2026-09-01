@@ -13,7 +13,7 @@
 #### 使用案例(Use Case)
 <div  style="padding-left: 10px;"> 
 <p>本專案之主要實作者為醫院，醫院透過台灣醫院感染管制與抗藥性監測管理系統 上傳抗生素抗藥性資料，並送至衛生福利部疾病管制署。</p>
-<img class="figure-img img-responsive img-rounded center-block" src="usecase.png" alt="IG use case" style="display: block;margin-left: auto;margin-right: auto;width: 45%;"/>
+<img class="figure-img img-responsive img-rounded center-block" src="usecase.png" alt="IG use case" style="display: block;margin-left: auto;margin-right: auto;width: 40%;"/>
 </div>
 
 
@@ -22,7 +22,7 @@
 <div  style="padding-left: 10px;"> 
 <p>THAS IG之網站架構圖如下圖所示。各功能說明如下：</p>
 
-<img class="figure-img img-responsive img-rounded center-block" src="structure.png" alt="IG架構圖" style="display: block;margin-left: auto;margin-right: auto;width: 90%;"/>
+<img class="figure-img img-responsive img-rounded center-block" src="structure.png" alt="IG架構圖" style="display: block;margin-left: auto;margin-right: auto;width: 85%;"/>
 <div style="clear:both;"></div>
 
 <ul>
