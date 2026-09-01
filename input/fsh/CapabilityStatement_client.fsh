@@ -28,7 +28,8 @@ Usage: #definition
 * rest.interaction[=].code = #batch
 
 * rest.resource[+].type = #Bundle
-* rest.resource[=].supportedProfile = "https://cdc.gov.tw/thas/StructureDefinition/Bundle-AUR"
+* rest.resource[=].supportedProfile[0] = "https://cdc.gov.tw/thas/StructureDefinition/Bundle-AUR"
+* rest.resource[=].supportedProfile[1] = "https://cdc.gov.tw/thas/StructureDefinition/Bundle-OPER"
 * rest.resource[=].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].extension.valueCode = #SHALL
 * rest.resource[=].interaction[0].code = #create
@@ -49,7 +50,8 @@ Usage: #definition
 * rest.resource[=].referencePolicy = #resolves
 
 * rest.resource[+].type = #MessageHeader
-* rest.resource[=].supportedProfile = "https://cdc.gov.tw/thas/StructureDefinition/MessageHeader-AUR"
+* rest.resource[=].supportedProfile[0] = "https://cdc.gov.tw/thas/StructureDefinition/MessageHeader-AUR"
+* rest.resource[=].supportedProfile[1] = "https://cdc.gov.tw/thas/StructureDefinition/MessageHeader-OPER"
 * rest.resource[=].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].extension.valueCode = #SHALL
 * rest.resource[=].interaction[0].code = #create
@@ -70,7 +72,8 @@ Usage: #definition
 * rest.resource[=].referencePolicy = #resolves
 
 * rest.resource[+].type = #QuestionnaireResponse
-* rest.resource[=].supportedProfile = "https://cdc.gov.tw/thas/StructureDefinition/QuestionnaireResponse-AUR"
+* rest.resource[=].supportedProfile[0] = "https://cdc.gov.tw/thas/StructureDefinition/QuestionnaireResponse-AUR"
+* rest.resource[=].supportedProfile[1] = "https://cdc.gov.tw/thas/StructureDefinition/QuestionnaireResponse-OPER"
 * rest.resource[=].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].extension.valueCode = #SHALL
 * rest.resource[=].interaction[0].code = #create
@@ -162,7 +165,9 @@ Usage: #definition
             <tbody>
                 <tr>
                     <td><a href=\"#Bundle1-1\">Bundle</a></td>
-                    <td>支援的Profiles<br />\u00a0\u00a0<a href=\"StructureDefinition-Bundle-AUR.html\">抗生素抗藥性監測通報-Bundle AUR</a></td>
+                    <td>支援的Profiles<br />\u00a0\u00a0
+                        <a href=\"StructureDefinition-Bundle-AUR.html\">抗生素抗藥性監測通報-Bundle AUR</a><br />\u00a0\u00a0
+                        <a href=\"StructureDefinition-Bundle-OPER.html\">手術個案通報-Bundle OPER</a></td>
                     <td class=\"text-center\"><span title=\"SHOULD\">Y</span></td>
                     <td class=\"text-center\"><span title=\"SHOULD\">Y</span></td>
                     <td class=\"text-center\" />
@@ -173,7 +178,9 @@ Usage: #definition
                 </tr>
                 <tr>
                     <td><a href=\"#MessageHeader1-2\">MessageHeader</a></td>
-                    <td>支援的Profiles<br />\u00a0\u00a0<a href=\"StructureDefinition-MessageHeader-AUR.html\">通報訊息-MessageHeader AUR</a></td>
+                    <td>支援的Profiles<br />\u00a0\u00a0
+                        <a href=\"StructureDefinition-MessageHeader-AUR.html\">抗生素抗藥性監測通報訊息-MessageHeader AUR</a><br />\u00a0\u00a0
+                        <a href=\"StructureDefinition-MessageHeader-OPER.html\">手術個案通報訊息-MessageHeader OPER</a></td>
                     <td class=\"text-center\"><span title=\"SHOULD\">Y</span></td>
                     <td class=\"text-center\"><span title=\"SHOULD\">Y</span></td>
                     <td class=\"text-center\" />
@@ -184,7 +191,9 @@ Usage: #definition
                 </tr>
                 <tr>
                     <td><a href=\"#QuestionnaireResponse1-3\">QuestionnaireResponse</a></td>
-                    <td>支援的Profiles<br />\u00a0\u00a0<a href=\"StructureDefinition-QuestionnaireResponse-AUR.html\">抗生素抗藥性監測-QuestionnaireResponse AUR</a></td>
+                    <td>支援的Profiles<br />\u00a0\u00a0
+                        <a href=\"StructureDefinition-QuestionnaireResponse-AUR.html\">抗生素抗藥性監測-QuestionnaireResponse AUR</a><br />\u00a0\u00a0
+                        <a href=\"StructureDefinition-QuestionnaireResponse-OPER.html\">手術個案通報-QuestionnaireResponse OPER</a></td>
                     <td class=\"text-center\"><span title=\"SHOULD\">Y</span></td>
                     <td class=\"text-center\"><span title=\"SHOULD\">Y</span></td>
                     <td class=\"text-center\" />
@@ -232,7 +241,10 @@ Usage: #definition
                 <p />
                 <div class=\"row\">
                     <div class=\"col-6\"><span class=\"lead\">支援的Profiles</span>
-                        <p><a href=\"StructureDefinition-Bundle-AUR.html\">抗生素抗藥性監測通報-Bundle AUR</a></p>
+                        <p>
+                            <a href=\"StructureDefinition-Bundle-AUR.html\">抗生素抗藥性監測通報-Bundle AUR</a><br />
+                            <a href=\"StructureDefinition-Bundle-OPER.html\">手術個案通報-Bundle OPER</a>
+                        </p>
                     </div>
                 </div>
                 <p />
@@ -262,7 +274,10 @@ Usage: #definition
                 <p />
                 <div class=\"row\">
                     <div class=\"col-6\"><span class=\"lead\">支援的Profiles</span>
-                        <p><a href=\"StructureDefinition-MessageHeader-AUR.html\">通報訊息-MessageHeader AUR</a></p>
+                        <p>
+                            <a href=\"StructureDefinition-MessageHeader-AUR.html\">抗生素抗藥性監測通報訊息-MessageHeader AUR</a><br />
+                            <a href=\"StructureDefinition-MessageHeader-OPER.html\">手術個案通報訊息-MessageHeader OPER</a>
+                        </p>
                     </div>
                 </div>
                 <p />
@@ -291,8 +306,10 @@ Usage: #definition
                 <p />
                 <div class=\"row\">
                     <div class=\"col-6\"><span class=\"lead\">支援的Profiles</span>
-                        <p><a href=\"StructureDefinition-QuestionnaireResponse-AUR.html\">抗生素抗藥性監測-QuestionnaireResponse
-                                AUR</a></p>
+                        <p>
+                            <a href=\"StructureDefinition-QuestionnaireResponse-AUR.html\">抗生素抗藥性監測-QuestionnaireResponse AUR</a><br />
+                            <a href=\"StructureDefinition-QuestionnaireResponse-OPER.html\">手術個案通報-QuestionnaireResponse OPER</a>
+                        </p>
                     </div>
                 </div>
                 <p />

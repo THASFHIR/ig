@@ -43,6 +43,10 @@ pages:
     title: THAS ImplementationGuide Resource
   vision.md:
     title: 視覺化邏輯模型
+  vision-aur.md:
+    title: 視覺化邏輯模型:抗生素抗藥性監測
+  vision-oper.md:
+    title: 視覺化邏輯模型:手術個案通報
 
 # The parameters property represents IG.definition.parameter. Rather
 # than a list of code/value pairs (as in the ImplementationGuide

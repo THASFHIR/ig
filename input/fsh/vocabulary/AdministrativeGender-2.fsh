@@ -1,7 +1,7 @@
-ValueSet: AdministrativeGender
-Id: administrative-gender
-Title: "HL7-Administrative Gender值集"
-Description: "HL7-Administrative Gender值集"
+ValueSet: AdministrativeGenderAUR
+Id: administrative-gender-aur
+Title: "HL7-Administrative Gender AUR值集"
+Description: "HL7-Administrative Gender AUR值集"
 * ^date = "2026-09-01"
 * ^version = "0.1.0"
 * ^experimental = false

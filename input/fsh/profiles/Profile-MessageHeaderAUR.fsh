@@ -1,8 +1,8 @@
 Profile:        MessageHeaderAUR
 Parent:         TWCoreMessageHeader
 Id:             MessageHeader-AUR
-Title:          "通報訊息-MessageHeader AUR"
-Description:    "此通報訊息-MessageHeader AUR Profile說明本IG如何進一步定義臺灣核心-訊息表頭（TW Core MessageHeader） Profile以呈現通報訊息"
+Title:          "抗生素抗藥性監測通報訊息-MessageHeader AUR"
+Description:    "此抗生素抗藥性監測通報訊息-MessageHeader AUR Profile說明本IG如何進一步定義臺灣核心-訊息表頭（TW Core MessageHeader） Profile以呈現通報訊息"
 * ^version = "0.1.0"
 * eventCoding 1..
 * eventCoding from CDCDataType

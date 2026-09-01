@@ -1,3 +1,14 @@
+ValueSet: Organism
+Id: 9130-organism
+Title: "CDC-菌種代碼值集"
+Description: "CDC-菌種代碼值集"
+* ^date = "2026-09-01"
+* ^version = "0.1.0"
+* ^experimental = false
+* ^compose.inactive = false
+* include codes from system Organism
+* include codes from system Organism where inactive = "true"
+
 CodeSystem: Organism
 Id: 9130-organism
 Title: "CDC-菌種代碼"
@@ -3266,14 +3277,3 @@ Streptococcus Group G (FP00197)請以FP00842通報"
 * #ZP00005 "No Significant"
 * #ZP00005 ^property[0].code = #note
 * #ZP00005 ^property[0].valueString = "僅限HAI通報"
-
-
-ValueSet: Organism
-Id: 9130-organism
-Title: "CDC-菌種代碼值集"
-Description: "CDC-菌種代碼值集"
-* ^date = "2026-09-01"
-* ^version = "0.1.0"
-* ^experimental = false
-* ^compose.inactive = false
-* include codes from system Organism

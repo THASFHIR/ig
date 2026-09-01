@@ -85,7 +85,7 @@ Description:    "此抗生素抗藥性監測-QuestionnaireResponse AUR Profile�
 * item[Numerator].item[Pgender] ^short = "性別"
 * item[Numerator].item[Pgender].answer 1..1 MS
 * item[Numerator].item[Pgender].answer.valueCoding 1..1 MS
-* item[Numerator].item[Pgender].answer.valueCoding from https://cdc.gov.tw/thas/ValueSet/administrative-gender
+* item[Numerator].item[Pgender].answer.valueCoding from https://cdc.gov.tw/thas/ValueSet/administrative-gender-aur
 
 * item[Numerator].item[PBirthday].linkId = "PBirthday"
 * item[Numerator].item[PBirthday] ^short = "出生年月。yyyy-mm"

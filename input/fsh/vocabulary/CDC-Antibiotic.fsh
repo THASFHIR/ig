@@ -1,13 +1,23 @@
+ValueSet: Antibiotic
+Id: 9131-antibiotic
+Title: "CDC-抗生素代碼值集"
+Description: "CDC-抗生素代碼值集"
+* ^date = "2026-09-01"
+* ^version = "0.1.0"
+* ^experimental = false
+* ^compose.inactive = false
+* include codes from system Antibiotic
+* exclude codes from system Antibiotic where inactive = "true"
+
 CodeSystem: Antibiotic
 Id: 9131-antibiotic
 Title: "CDC-抗生素代碼"
 Description: "臺灣衛生福利部疾病管制署「抗生素代碼」代碼，代碼出版日期：2026-09-01；資料所屬單位：臺灣衛生福利部疾病管制署。"
-* ^version = "2026-06-18"
-* ^status = #active
-* ^experimental = false
-* ^date = "2026-06-18"
 * ^caseSensitive = true
 * ^content = #complete
+* ^date = "2026-09-01"
+* ^version = "0.1.0"
+* ^experimental = false
 
 * ^property[0].code = #atcCode
 * ^property[=].description = "ATC代碼"
@@ -1760,13 +1770,3 @@ Description: "臺灣衛生福利部疾病管制署「抗生素代碼」代碼，
 * #Z-001 ^property[0].valueString = "本項代碼自108年12月31日起停止使用。"
 * #Z-001 ^property[1].code = #inactive
 * #Z-001 ^property[1].valueBoolean = true
-
-ValueSet: Antibiotic
-Id: 9131-antibiotic
-Title: "CDC-抗生素代碼值集"
-Description: "CDC-抗生素代碼值集"
-* ^date = "2026-09-01"
-* ^version = "0.1.0"
-* ^experimental = false
-* ^compose.inactive = false
-* include codes from system Antibiotic //where inactive is-a "false"

@@ -47,7 +47,7 @@ Usage: #example
 * item[3].item[2].text = "性別"
 * item[3].item[2].type = #choice
 * item[3].item[2].required = true
-* item[3].item[2].answerValueSet = "https://cdc.gov.tw/thas/ValueSet/administrative-gender"
+* item[3].item[2].answerValueSet = "https://cdc.gov.tw/thas/ValueSet/administrative-gender-aur"
 
 * item[3].item[3].linkId = "PBirthday"
 * item[3].item[3].text = "出生年月"

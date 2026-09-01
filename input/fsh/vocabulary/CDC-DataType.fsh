@@ -8,6 +8,7 @@ Description: "臺灣衛生福利部疾病管制署「醫院通報資料之模組
 * ^version = "0.1.0"
 * ^experimental = false
 * #AR "抗生素抗藥性監測"
+* #OPER "手術個案"
 
 ValueSet: CDCDataType
 Id: cdc-data-type
